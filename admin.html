@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Bites | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div id="loginScreen" class="login-screen">
+        <form id="loginForm" class="login-box">
+            <h1>Bella Bites</h1>
+            <p>Admin Login</p>
+
+            <input
+                type="password"
+                id="adminPin"
+                placeholder="Enter admin PIN"
+                required
+            >
+
+            <button type="submit">Login</button>
+            <p id="loginError" class="error"></p>
+            <small>Demo PIN: 1234</small>
+        </form>
+    </div>
+
+    <main id="dashboard" class="dashboard hidden">
+
+        <header class="topbar">
+            <div>
+                <h1>Bella Bites</h1>
+                <p>Admin Dashboard</p>
+            </div>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Orders</p>
+                <h2 id="totalOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Orders</p>
+                <h2 id="pendingOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed Orders</p>
+                <h2 id="completedOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Sales</p>
+                <h2 id="totalSales">Rs. 0</h2>
+            </div>
+        </section>
+
+        <section class="orders-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Customer Orders</h2>
+                    <p>Manage and update customer orders</p>
+                </div>
+
+                <button id="refreshBtn" class="refresh-btn">
+                    Refresh Orders
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ordersTable">
+                        <tr>
+                            <td colspan="8">Loading orders...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>
